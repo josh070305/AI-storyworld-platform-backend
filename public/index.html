@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Story Platform</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-shape bg-shape-1"></div>
+    <div class="bg-shape bg-shape-2"></div>
+
+    <header class="hero">
+      <h1>AI Story Platform</h1>
+      <p>Write a prompt. Get a full story. Save and manage your library.</p>
+    </header>
+
+    <main class="layout">
+      <section class="panel" id="authPanel">
+        <div class="panel-header">
+          <h2>Account</h2>
+          <p id="authStatus">Not logged in</p>
+        </div>
+
+        <div class="tabs">
+          <button class="tab active" id="registerTab">Register</button>
+          <button class="tab" id="loginTab">Login</button>
+        </div>
+
+        <form id="registerForm" class="form">
+          <label>Name</label>
+          <input type="text" id="registerName" required />
+          <label>Email</label>
+          <input type="email" id="registerEmail" required />
+          <label>Password</label>
+          <input type="password" id="registerPassword" required minlength="6" />
+          <button type="submit">Create Account</button>
+        </form>
+
+        <form id="loginForm" class="form hidden">
+          <label>Email</label>
+          <input type="email" id="loginEmail" required />
+          <label>Password</label>
+          <input type="password" id="loginPassword" required />
+          <button type="submit">Login</button>
+        </form>
+
+        <button id="logoutBtn" class="danger hidden" type="button">Logout</button>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Generate Story</h2>
+          <p>Min prompt length: 10 chars</p>
+        </div>
+
+        <form id="storyForm" class="form">
+          <label>Prompt</label>
+          <textarea id="prompt" rows="5" required placeholder="Example: In a city where memories are traded as currency..."></textarea>
+
+          <div class="grid-3">
+            <div>
+              <label>Genre</label>
+              <input id="genre" type="text" value="fantasy" />
+            </div>
+            <div>
+              <label>Tone</label>
+              <input id="tone" type="text" value="hopeful" />
+            </div>
+            <div>
+              <label>Words</label>
+              <input id="wordCount" type="number" value="700" min="100" max="3000" />
+            </div>
+          </div>
+
+          <button type="submit" id="generateBtn">Generate</button>
+        </form>
+      </section>
+
+      <section class="panel full">
+        <div class="panel-header row">
+          <h2>Your Stories</h2>
+          <button id="refreshBtn" type="button">Refresh</button>
+        </div>
+        <div id="storiesList" class="stories-list"></div>
+      </section>
+
+      <section class="panel full">
+        <div class="panel-header">
+          <h2>Selected Story</h2>
+          <p id="selectedMeta">No story selected</p>
+        </div>
+        <article id="storyViewer" class="story-viewer">Generate or select a story to view it here.</article>
+      </section>
+    </main>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
